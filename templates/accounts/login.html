@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | Morgan Homes{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4">
+                        <h1 class="h3 fw-bold text-morgan-primary mb-2">Welcome Back</h1>
+                        <p class="text-muted small mb-4">Sign in to manage enquiries, viewings, and saved properties.</p>
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger small">{{ form.non_field_errors|striptags }}</div>
+                            {% endif %}
+                            {% for field in form %}
+                                <div class="mb-3">
+                                    <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}</label>
+                                    {{ field }}
+                                    {% if field.errors %}
+                                        <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                            <button type="submit" class="btn btn-morgan-primary w-100">Login</button>
+                        </form>
+                        <p class="text-center small text-muted mt-3 mb-0">
+                            Don't have an account? <a href="{% url 'accounts:register' %}">Register here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
