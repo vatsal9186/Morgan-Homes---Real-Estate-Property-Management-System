@@ -1,0 +1,106 @@
+:root {
+    --morgan-primary: #14284b;
+    --morgan-primary-light: #1f3c6e;
+    --morgan-dark: #0c192f;
+    --morgan-accent: #d4a853;
+    --morgan-accent-hover: #c0933e;
+    --morgan-bg: #f6f8fb;
+    --morgan-text: #1e293b;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--morgan-bg);
+    color: var(--morgan-text);
+}
+
+.bg-morgan-primary {
+    background-color: var(--morgan-primary) !important;
+}
+
+.bg-morgan-dark {
+    background-color: var(--morgan-dark) !important;
+}
+
+.text-morgan-primary {
+    color: var(--morgan-primary) !important;
+}
+
+.text-morgan-accent {
+    color: var(--morgan-accent) !important;
+}
+
+.btn-morgan-primary {
+    background-color: var(--morgan-primary);
+    border-color: var(--morgan-primary);
+    color: #fff;
+}
+
+.btn-morgan-primary:hover {
+    background-color: var(--morgan-primary-light);
+    border-color: var(--morgan-primary-light);
+    color: #fff;
+}
+
+.btn-morgan-accent {
+    background-color: var(--morgan-accent);
+    border-color: var(--morgan-accent);
+    color: var(--morgan-dark);
+    font-weight: 600;
+}
+
+.btn-morgan-accent:hover {
+    background-color: var(--morgan-accent-hover);
+    border-color: var(--morgan-accent-hover);
+    color: var(--morgan-dark);
+}
+
+.hero-section {
+    background: linear-gradient(135deg, var(--morgan-dark) 0%, var(--morgan-primary) 65%, var(--morgan-primary-light) 100%);
+    color: #fff;
+    padding: 4.5rem 0;
+}
+
+.feature-card {
+    border: 1px solid rgba(20, 40, 75, 0.08);
+    border-radius: 0.75rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: #fff;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(12, 25, 47, 0.1);
+}
+
+.icon-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.75rem;
+    background-color: rgba(212, 168, 83, 0.16);
+    color: var(--morgan-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.footer-links li {
+    margin-bottom: 0.45rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+    color: var(--morgan-accent);
+}
+
+@media (max-width: 575.98px) {
+    .hero-section {
+        padding: 3rem 0;
+    }
+}
