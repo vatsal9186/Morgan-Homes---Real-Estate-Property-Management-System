@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Morgan Homes | Find Your Next Home{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge bg-warning text-dark mb-3 px-3 py-2">Real Estate &amp; Property Management</span>
+                <h1 class="display-5 fw-bold mb-3">Find, Rent, or Manage Your Dream Property</h1>
+                <p class="lead text-white-50 mb-4">
+                    Morgan Homes connects buyers, tenants, sellers, landlords, and agents in one
+                    centralized platform for property discovery, enquiries, and viewing appointments.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'properties:list' %}?purpose=buy" class="btn btn-morgan-accent btn-lg px-4">
+                        <i class="bi bi-search me-2"></i>Explore Buy
+                    </a>
+                    <a href="{% url 'properties:list' %}?purpose=rent" class="btn btn-outline-light btn-lg px-4">
+                        Explore Rent
+                    </a>
+                    <a href="{% url 'seller_requests:index' %}" class="btn btn-link text-white text-decoration-underline btn-lg">
+                        Sell / Let With Us
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-lg rounded-4 text-dark">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-morgan-primary mb-3">Quick Property Search</h5>
+                        <form method="get" action="{% url 'properties:list' %}">
+                            <div class="mb-3">
+                                <label for="purposeSelect" class="form-label small fw-semibold">I want to</label>
+                                <select id="purposeSelect" name="purpose" class="form-select">
+                                    <option value="">Buy or Rent</option>
+                                    <option value="buy">Buy a Property</option>
+                                    <option value="rent">Rent a Property</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="locationInput" class="form-label small fw-semibold">Location or Keyword</label>
+                                <input id="locationInput" type="text" name="q" class="form-control"
+                                       placeholder="City, neighborhood, or property title">
+                            </div>
+                            <button type="submit" class="btn btn-morgan-primary w-100">
+                                <i class="bi bi-search me-1"></i>Search Listings
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-morgan-primary">Everything You Need in One Platform</h2>
+            <p class="text-muted mb-0">Week 1 project foundation with all core modules initialized and connected.</p>
+        </div>
+        <div class="row g-4">
+            {% for module in modules %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card p-4 h-100 d-flex flex-column">
+                        <div class="icon-badge mb-3">
+                            <i class="bi {{ module.icon }}"></i>
+                        </div>
+                        <h5 class="fw-bold text-morgan-primary">{{ module.title }}</h5>
+                        <p class="text-muted small flex-grow-1">{{ module.description }}</p>
+                        <a href="{% url module.url_name %}" class="text-decoration-none fw-semibold text-morgan-primary small">
+                            Open Module <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
