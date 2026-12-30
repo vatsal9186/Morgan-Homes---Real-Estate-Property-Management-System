@@ -1,14 +1,14 @@
+from django.db.models import Count, Q
 from django.shortcuts import render
+
+from .models import Agent
 
 
 def agent_list(request):
-    return render(
-        request,
-        'core/module_placeholder.html',
-        {
-            'app_label': 'Agents App',
-            'page_title': 'Our Real Estate Agents',
-            'icon': 'bi-people',
-            'description': 'Meet the Morgan Homes agent team who assist buyers, tenants, sellers, and landlords.',
-        },
+    """Display active Morgan Homes agents and their contact information."""
+    agents = (
+        Agent.objects.filter(is_active=True)
+        .annotate(active_count=Count('properties', filter=Q(properties__is_active=True)))
+        .order_by('full_name')
     )
+    return render(request, 'agents/agent_list.html', {'agents': agents})
