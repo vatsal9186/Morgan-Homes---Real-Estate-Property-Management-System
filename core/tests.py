@@ -1,8 +1,14 @@
+from decimal import Decimal
+
 from django.apps import apps
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
+
+from agents.models import Agent
+from categories.models import Category
+from properties.models import Property
 
 
 class Week1SetupTests(TestCase):
@@ -33,10 +39,13 @@ class Week1SetupTests(TestCase):
         public_urls = [
             reverse('core:home'),
             reverse('core:about'),
+            reverse('core:services'),
             reverse('core:contact'),
             reverse('accounts:login'),
             reverse('accounts:register'),
             reverse('properties:list'),
+            reverse('properties:buy'),
+            reverse('properties:rent'),
             reverse('categories:list'),
             reverse('enquiries:index'),
             reverse('seller_requests:index'),
@@ -45,18 +54,12 @@ class Week1SetupTests(TestCase):
         for url in public_urls:
             response = self.client.get(url)
             self.assertEqual(response.status_code, 200, f'Failed URL: {url}')
+            self.assertContains(response, '<!DOCTYPE html>')
             self.assertContains(response, 'name="viewport"')
             self.assertContains(response, 'navbar-toggler')
 
-    def test_property_filter_query_params(self):
-        response = self.client.get(reverse('properties:list'), {'purpose': 'buy', 'q': 'Downtown'})
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Purpose: Buy')
-        self.assertContains(response, 'Downtown')
-
     def test_contact_form_success_and_validation(self):
         url = reverse('core:contact')
-        # Valid submission
         response = self.client.post(
             url,
             {
@@ -70,7 +73,6 @@ class Week1SetupTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Thank you, Alex Morgan!')
 
-        # Invalid/missing inputs
         bad_response = self.client.post(
             url,
             {'name': '', 'email': 'not-an-email', 'subject': '', 'message': 'short'},
@@ -85,7 +87,6 @@ class Week1SetupTests(TestCase):
 
     def test_register_and_login_validation(self):
         register_url = reverse('accounts:register')
-        # Invalid registration (missing email & mismatched password)
         bad_reg = self.client.post(
             register_url,
             {
@@ -98,7 +99,6 @@ class Week1SetupTests(TestCase):
         self.assertEqual(bad_reg.status_code, 200)
         self.assertFalse(bad_reg.context['form'].is_valid())
 
-        # Valid registration
         ok_reg = self.client.post(
             register_url,
             {
@@ -119,13 +119,11 @@ class Week1SetupTests(TestCase):
             reverse('appointments:index'),
             reverse('administration:dashboard'),
         ]
-        # Anonymous users are redirected to login
         for url in protected_urls:
             response = self.client.get(url)
             self.assertEqual(response.status_code, 302)
             self.assertIn(reverse('accounts:login'), response['Location'])
 
-        # Regular customer can access profile and appointments, but NOT administration
         customer = User.objects.create_user(
             username='customer', email='customer@example.com', password='CustomerPass123!'
         )
@@ -134,7 +132,6 @@ class Week1SetupTests(TestCase):
         self.assertEqual(self.client.get(reverse('appointments:index')).status_code, 200)
         self.assertEqual(self.client.get(reverse('administration:dashboard')).status_code, 403)
 
-        # Staff user can access administration dashboard
         staff = User.objects.create_user(
             username='admin_user',
             email='admin@example.com',
@@ -143,3 +140,149 @@ class Week1SetupTests(TestCase):
         )
         self.client.force_login(staff)
         self.assertEqual(self.client.get(reverse('administration:dashboard')).status_code, 200)
+
+
+class Week2PublicDiscoveryTests(TestCase):
+    """Verify Week 2 public discovery pages, filters, and active-only visibility."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.cat_house = Category.objects.create(name='Houses', slug='houses', is_active=True)
+        cls.cat_apt = Category.objects.create(name='Apartments', slug='apartments', is_active=True)
+        cls.cat_hidden = Category.objects.create(name='Archived', slug='archived', is_active=False)
+
+        cls.agent_active = Agent.objects.create(
+            full_name='Sarah Jenkins',
+            slug='sarah-jenkins',
+            email='sarah@example.com',
+            phone='555-0101',
+            is_active=True,
+        )
+        cls.agent_hidden = Agent.objects.create(
+            full_name='Former Agent',
+            slug='former-agent',
+            email='former@example.com',
+            phone='555-0199',
+            is_active=False,
+        )
+
+        cls.buy_prop = Property.objects.create(
+            title='Oakridge Family Home',
+            slug='oakridge-family-home',
+            category=cls.cat_house,
+            agent=cls.agent_active,
+            listing_type='buy',
+            status='available',
+            price=Decimal('450000.00'),
+            city='Metro City',
+            neighborhood='Oakridge',
+            bedrooms=4,
+            bathrooms=3,
+            area_sqft=2400,
+            description='Spacious family home.',
+            is_featured=True,
+            is_active=True,
+        )
+        cls.rent_prop = Property.objects.create(
+            title='Downtown Loft',
+            slug='downtown-loft',
+            category=cls.cat_apt,
+            agent=cls.agent_active,
+            listing_type='rent',
+            status='available',
+            price=Decimal('2200.00'),
+            city='Metro City',
+            neighborhood='Downtown',
+            bedrooms=2,
+            bathrooms=2,
+            area_sqft=1100,
+            description='Modern downtown apartment.',
+            is_featured=False,
+            is_active=True,
+        )
+        cls.inactive_prop = Property.objects.create(
+            title='Draft Secret Listing',
+            slug='draft-secret-listing',
+            category=cls.cat_house,
+            agent=cls.agent_active,
+            listing_type='buy',
+            status='available',
+            price=Decimal('999000.00'),
+            city='Hidden',
+            bedrooms=5,
+            bathrooms=4,
+            area_sqft=4000,
+            description='Should not be publicly visible.',
+            is_active=False,
+        )
+
+    def test_buy_and_rent_pages_show_matching_active_listings(self):
+        buy_res = self.client.get(reverse('properties:buy'))
+        self.assertEqual(buy_res.status_code, 200)
+        self.assertContains(buy_res, self.buy_prop.title)
+        self.assertNotContains(buy_res, self.rent_prop.title)
+        self.assertNotContains(buy_res, self.inactive_prop.title)
+
+        rent_res = self.client.get(reverse('properties:rent'))
+        self.assertEqual(rent_res.status_code, 200)
+        self.assertContains(rent_res, self.rent_prop.title)
+        self.assertNotContains(rent_res, self.buy_prop.title)
+        self.assertNotContains(rent_res, self.inactive_prop.title)
+
+    def test_property_search_filters_and_invalid_inputs(self):
+        # Valid combined filter
+        res = self.client.get(
+            reverse('properties:list'),
+            {'purpose': 'buy', 'q': 'Oakridge', 'category': 'houses', 'min_price': '300000', 'bedrooms': '3'},
+        )
+        self.assertEqual(res.status_code, 200)
+        self.assertContains(res, self.buy_prop.title)
+        self.assertNotContains(res, self.rent_prop.title)
+
+        # Invalid numeric and purpose inputs handled gracefully without 500
+        bad_res = self.client.get(
+            reverse('properties:list'),
+            {'purpose': 'swap', 'min_price': 'abc', 'max_price': '-100', 'bedrooms': 'two'},
+        )
+        self.assertEqual(bad_res.status_code, 200)
+        self.assertContains(bad_res, 'Invalid listing purpose ignored')
+        self.assertContains(bad_res, 'Minimum price must be a valid number')
+        self.assertContains(bad_res, 'Maximum price cannot be negative')
+        self.assertContains(bad_res, 'Bedrooms filter must be a whole number')
+
+        # Min greater than max warning
+        range_res = self.client.get(
+            reverse('properties:list'),
+            {'min_price': '500000', 'max_price': '100000'},
+        )
+        self.assertEqual(range_res.status_code, 200)
+        self.assertContains(range_res, 'Minimum price is greater than maximum price')
+
+    def test_property_detail_active_vs_inactive(self):
+        ok_res = self.client.get(reverse('properties:detail', kwargs={'slug': self.buy_prop.slug}))
+        self.assertEqual(ok_res.status_code, 200)
+        self.assertContains(ok_res, self.buy_prop.title)
+        self.assertContains(ok_res, 'Enquire About This Property')
+        self.assertContains(ok_res, 'Request a Viewing')
+        self.assertContains(ok_res, self.agent_active.full_name)
+
+        hidden_res = self.client.get(
+            reverse('properties:detail', kwargs={'slug': self.inactive_prop.slug})
+        )
+        self.assertEqual(hidden_res.status_code, 404)
+
+    def test_home_categories_agents_hide_inactive_records(self):
+        home_res = self.client.get(reverse('core:home'))
+        self.assertEqual(home_res.status_code, 200)
+        self.assertContains(home_res, self.buy_prop.title)
+        self.assertNotContains(home_res, self.inactive_prop.title)
+
+        cat_res = self.client.get(reverse('categories:list'))
+        self.assertEqual(cat_res.status_code, 200)
+        self.assertContains(cat_res, self.cat_house.name)
+        self.assertNotContains(cat_res, self.cat_hidden.name)
+
+        agent_res = self.client.get(reverse('agents:list'))
+        self.assertEqual(agent_res.status_code, 200)
+        self.assertContains(agent_res, self.agent_active.full_name)
+        self.assertNotContains(agent_res, self.agent_hidden.full_name)
