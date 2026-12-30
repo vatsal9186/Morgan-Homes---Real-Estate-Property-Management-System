@@ -1,0 +1,60 @@
+<div class="col-md-6 col-lg-4">
+    <article class="property-card h-100 d-flex flex-column">
+        <div class="property-media">
+            {% if property.image %}
+                <img src="{{ property.image.url }}" alt="{{ property.title }}">
+            {% else %}
+                <div class="text-center text-white-50">
+                    <i class="bi {{ property.category.icon|default:'bi-houses' }} fs-1 d-block mb-1"></i>
+                    <span class="small">{{ property.category.name|default:'Property' }}</span>
+                </div>
+            {% endif %}
+            <span class="badge {% if property.listing_type == 'buy' %}bg-warning text-dark{% else %}bg-info text-dark{% endif %} position-absolute top-0 start-0 m-3">
+                {{ property.get_listing_type_display }}
+            </span>
+            {% if property.is_featured %}
+                <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-3">
+                    <i class="bi bi-star-fill text-warning me-1"></i>Featured
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="p-3 d-flex flex-column flex-grow-1">
+            <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                <span class="fw-bold text-morgan-primary fs-5">{{ property.price_display }}</span>
+                {% if property.category %}
+                    <span class="badge bg-light text-secondary border small">{{ property.category.name }}</span>
+                {% endif %}
+            </div>
+            <h3 class="h6 fw-bold mb-1">
+                <a href="{{ property.get_absolute_url }}" class="text-decoration-none text-dark">
+                    {{ property.title }}
+                </a>
+            </h3>
+            <p class="text-muted small mb-3">
+                <i class="bi bi-geo-alt me-1"></i>{{ property.location_display }}
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 small text-muted mb-3 mt-auto">
+                {% if property.bedrooms %}
+                    <span><i class="bi bi-door-open me-1"></i>{{ property.bedrooms }} Beds</span>
+                {% endif %}
+                {% if property.bathrooms %}
+                    <span><i class="bi bi-droplet me-1"></i>{{ property.bathrooms }} Baths</span>
+                {% endif %}
+                {% if property.area_sqft %}
+                    <span><i class="bi bi-aspect-ratio me-1"></i>{{ property.area_sqft }} sq ft</span>
+                {% endif %}
+            </div>
+
+            <div class="d-flex gap-2">
+                <a href="{{ property.get_absolute_url }}" class="btn btn-morgan-primary btn-sm flex-grow-1">
+                    View Details
+                </a>
+                <a href="{% url 'enquiries:index' %}" class="btn btn-outline-secondary btn-sm" title="Send Enquiry">
+                    <i class="bi bi-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </article>
+</div>

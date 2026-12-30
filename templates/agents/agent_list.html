@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Agents | Morgan Homes{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-2">Meet Our Real Estate Agents</h1>
+        <p class="text-white-50 mb-0">Experienced local advisors helping buyers, tenants, sellers, and landlords succeed.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% if agents %}
+            <div class="row g-4">
+                {% for agent in agents %}
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card p-4 h-100 d-flex flex-column text-center">
+                            <div class="mb-3">
+                                {% if agent.photo %}
+                                    <img src="{{ agent.photo.url }}" alt="{{ agent.full_name }}" class="agent-avatar">
+                                {% else %}
+                                    <div class="agent-avatar mx-auto"><i class="bi bi-person"></i></div>
+                                {% endif %}
+                            </div>
+                            <h2 class="h5 fw-bold text-morgan-primary mb-1">{{ agent.full_name }}</h2>
+                            <p class="small text-muted mb-2">{{ agent.role }}</p>
+                            <span class="badge bg-light text-morgan-primary border align-self-center mb-3">
+                                {{ agent.active_count }} active listing{{ agent.active_count|pluralize }}
+                            </span>
+                            {% if agent.bio %}
+                                <p class="small text-muted flex-grow-1">{{ agent.bio|truncatewords:22 }}</p>
+                            {% else %}
+                                <div class="flex-grow-1"></div>
+                            {% endif %}
+                            <div class="small text-muted mb-3">
+                                <div><i class="bi bi-envelope me-1"></i>{{ agent.email }}</div>
+                                <div><i class="bi bi-telephone me-1"></i>{{ agent.phone }}</div>
+                            </div>
+                            <a href="{% url 'core:contact' %}" class="btn btn-outline-primary btn-sm">
+                                Contact Advisor
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-light border text-center small">No active agents are currently listed.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_heading }} | Morgan Homes{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <h1 class="h2 fw-bold mb-2">{{ page_heading }}</h1>
+                <p class="text-white-50 mb-0">{{ page_subheading }}</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{% url 'seller_requests:index' %}" class="btn btn-morgan-accent btn-sm px-3">
+                    <i class="bi bi-plus-circle me-1"></i>List Your Property
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-4">
+    <div class="container">
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body p-3 p-md-4">
+                <form method="get" class="row g-2 g-md-3 align-items-end">
+                    <div class="col-12 col-md-4 col-lg-3">
+                        <label for="searchQ" class="form-label small fw-semibold mb-1">Search</label>
+                        <input id="searchQ" type="text" name="q" value="{{ search_query }}" class="form-control"
+                               placeholder="Title, city, or area">
+                    </div>
+
+                    {% if show_purpose_filter %}
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <label for="purposeFilter" class="form-label small fw-semibold mb-1">Purpose</label>
+                            <select id="purposeFilter" name="purpose" class="form-select">
+                                <option value="">Buy &amp; Rent</option>
+                                <option value="buy" {% if selected_purpose == 'buy' %}selected{% endif %}>Buy</option>
+                                <option value="rent" {% if selected_purpose == 'rent' %}selected{% endif %}>Rent</option>
+                            </select>
+                        </div>
+                    {% endif %}
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <label for="categoryFilter" class="form-label small fw-semibold mb-1">Category</label>
+                        <select id="categoryFilter" name="category" class="form-select">
+                            <option value="">All Categories</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>
+                                    {{ cat.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-6 col-md-3 col-lg-1">
+                        <label for="minPrice" class="form-label small fw-semibold mb-1">Min $</label>
+                        <input id="minPrice" type="number" min="0" name="min_price" value="{{ min_price }}"
+                               class="form-control" placeholder="0">
+                    </div>
+
+                    <div class="col-6 col-md-3 col-lg-1">
+                        <label for="maxPrice" class="form-label small fw-semibold mb-1">Max $</label>
+                        <input id="maxPrice" type="number" min="0" name="max_price" value="{{ max_price }}"
+                               class="form-control" placeholder="Any">
+                    </div>
+
+                    <div class="col-6 col-md-3 col-lg-1">
+                        <label for="bedroomsFilter" class="form-label small fw-semibold mb-1">Beds</label>
+                        <input id="bedroomsFilter" type="number" min="0" name="bedrooms" value="{{ selected_bedrooms }}"
+                               class="form-control" placeholder="0+">
+                    </div>
+
+                    <div class="col-6 col-md-3 col-lg-2 d-flex gap-2">
+                        <button type="submit" class="btn btn-morgan-primary flex-grow-1">
+                            <i class="bi bi-funnel me-1"></i>Filter
+                        </button>
+                        <a href="{{ request.path }}" class="btn btn-outline-secondary" title="Clear Filters">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if filter_warnings %}
+            {% for warning in filter_warnings %}
+                <div class="alert alert-warning small py-2 mb-3">
+                    <i class="bi bi-exclamation-triangle me-1"></i>{{ warning }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <p class="text-muted small mb-0">
+                Showing <strong>{{ properties|length }}</strong> active listing{{ properties|length|pluralize }}.
+            </p>
+            <div class="d-flex gap-2">
+                <a href="{% url 'enquiries:index' %}" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-envelope-paper me-1"></i>Property Enquiry
+                </a>
+                <a href="{% url 'appointments:index' %}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-calendar-event me-1"></i>Request Viewing
+                </a>
+            </div>
+        </div>
+
+        {% if properties %}
+            <div class="row g-4">
+                {% for property in properties %}
+                    {% include 'properties/_property_card.html' %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card border-0 shadow-sm rounded-4 text-center py-5 px-3">
+                <div class="card-body">
+                    <i class="bi bi-search fs-1 text-muted d-block mb-3"></i>
+                    <h2 class="h5 fw-bold text-morgan-primary">No matching properties found</h2>
+                    <p class="text-muted small mb-3">Try adjusting your search filters or contact an advisor for off-market options.</p>
+                    <div class="d-flex justify-content-center flex-wrap gap-2">
+                        <a href="{{ request.path }}" class="btn btn-morgan-primary btn-sm">Reset Filters</a>
+                        <a href="{% url 'core:contact' %}" class="btn btn-outline-secondary btn-sm">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
