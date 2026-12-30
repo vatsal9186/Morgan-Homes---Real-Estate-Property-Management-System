@@ -3,15 +3,63 @@
 {% block title %}Contact Us | Morgan Homes{% endblock %}
 
 {% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-2">Contact Morgan Homes</h1>
+        <p class="text-white-50 mb-0">Questions about buying, renting, viewings, or listing a property? Reach out to our team.</p>
+    </div>
+</section>
+
 <section class="py-5">
     <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-7">
-                <h1 class="fw-bold text-morgan-primary mb-2">Contact Morgan Homes</h1>
-                <p class="text-muted mb-4">Have a question about buying, renting, or listing a property? Send us a message.</p>
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="feature-card p-4 h-100">
+                    <h2 class="h5 fw-bold text-morgan-primary mb-3">Office Details</h2>
+                    <div class="d-flex gap-3 mb-3">
+                        <div class="icon-badge flex-shrink-0"><i class="bi bi-geo-alt"></i></div>
+                        <div>
+                            <div class="fw-semibold small">Address</div>
+                            <div class="text-muted small">245 Morgan Plaza, Downtown District, Suite 400</div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 mb-3">
+                        <div class="icon-badge flex-shrink-0"><i class="bi bi-telephone"></i></div>
+                        <div>
+                            <div class="fw-semibold small">Phone</div>
+                            <div class="text-muted small">+1 (555) 234-5678</div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 mb-3">
+                        <div class="icon-badge flex-shrink-0"><i class="bi bi-envelope"></i></div>
+                        <div>
+                            <div class="fw-semibold small">Email</div>
+                            <div class="text-muted small">hello@morganhomes.example</div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="icon-badge flex-shrink-0"><i class="bi bi-clock"></i></div>
+                        <div>
+                            <div class="fw-semibold small">Office Hours</div>
+                            <div class="text-muted small">Mon – Sat: 9:00 AM – 6:00 PM</div>
+                        </div>
+                    </div>
 
+                    <hr>
+                    <h3 class="h6 fw-bold text-morgan-primary mb-2">Quick Entry Points</h3>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'enquiries:index' %}" class="btn btn-outline-primary btn-sm">Property Enquiries</a>
+                        <a href="{% url 'appointments:index' %}" class="btn btn-outline-secondary btn-sm">Viewing Appointments</a>
+                        <a href="{% url 'seller_requests:index' %}" class="btn btn-outline-secondary btn-sm">Submit a Listing</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
                 <div class="card border-0 shadow-sm rounded-4">
-                    <div class="card-body p-4">
+                    <div class="card-body p-4 p-md-5">
+                        <h2 class="h5 fw-bold text-morgan-primary mb-2">Send Us a Message</h2>
+                        <p class="text-muted small mb-4">Fill out the form below and an advisor will get back to you promptly.</p>
                         <form method="post" novalidate>
                             {% csrf_token %}
                             {% for field in form %}

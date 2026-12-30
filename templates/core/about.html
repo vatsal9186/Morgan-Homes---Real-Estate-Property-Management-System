@@ -3,34 +3,89 @@
 {% block title %}About Us | Morgan Homes{% endblock %}
 
 {% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-2">About Morgan Homes</h1>
+        <p class="text-white-50 mb-0">Connecting people with homes and investments through transparent property management.</p>
+    </div>
+</section>
+
 <section class="py-5">
     <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-9">
-                <h1 class="fw-bold text-morgan-primary mb-3">About Morgan Homes</h1>
-                <p class="lead text-muted mb-4">
-                    Morgan Homes is a web-based real estate and property management system built
-                    with Python Django, designed to streamline property discovery and enquiry workflows.
+        <div class="row g-4 align-items-center mb-5">
+            <div class="col-lg-7">
+                <h2 class="h3 fw-bold text-morgan-primary mb-3">A Centralized Real Estate Platform</h2>
+                <p class="text-muted">
+                    Morgan Homes is a web-based real estate and property management system built to
+                    simplify how buyers, tenants, sellers, landlords, and agents work together.
                 </p>
-                <div class="row g-4">
-                    <div class="col-md-6">
-                        <div class="feature-card p-4 h-100">
-                            <h5 class="fw-bold text-morgan-primary mb-2">For Buyers &amp; Tenants</h5>
-                            <p class="text-muted small mb-0">
-                                Search properties for buying or renting, explore categories, submit
-                                enquiries, and request convenient viewing appointments.
-                            </p>
+                <p class="text-muted mb-4">
+                    Whether you are searching for your first apartment, comparing family homes for sale,
+                    or requesting a valuation for a property you own, our team provides reliable information
+                    and prompt support at every step.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'properties:buy' %}" class="btn btn-morgan-primary btn-sm px-3">Browse Buy</a>
+                    <a href="{% url 'properties:rent' %}" class="btn btn-outline-primary btn-sm px-3">Browse Rent</a>
+                    <a href="{% url 'core:services' %}" class="btn btn-outline-secondary btn-sm px-3">Our Services</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="stat-card">
+                            <div class="fw-bold fs-3 text-morgan-primary">{{ total_active_properties }}</div>
+                            <div class="small text-muted">Active Listings</div>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="feature-card p-4 h-100">
-                            <h5 class="fw-bold text-morgan-primary mb-2">For Sellers &amp; Landlords</h5>
-                            <p class="text-muted small mb-0">
-                                Submit property listing and valuation requests directly to Morgan Homes
-                                agents and administrators.
-                            </p>
+                    <div class="col-6">
+                        <div class="stat-card">
+                            <div class="fw-bold fs-3 text-morgan-primary">{{ total_agents }}</div>
+                            <div class="small text-muted">Active Agents</div>
                         </div>
                     </div>
+                    <div class="col-6">
+                        <div class="stat-card">
+                            <div class="fw-bold fs-3 text-morgan-primary">{{ total_buy }}</div>
+                            <div class="small text-muted">For Sale</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-card">
+                            <div class="fw-bold fs-3 text-morgan-primary">{{ total_rent }}</div>
+                            <div class="small text-muted">For Rent</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card p-4 h-100">
+                    <div class="icon-badge mb-3"><i class="bi bi-eye"></i></div>
+                    <h3 class="h5 fw-bold text-morgan-primary">Transparent Listings</h3>
+                    <p class="text-muted small mb-0">
+                        Only active, verified listings appear in public discovery pages with clear pricing and specs.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card p-4 h-100">
+                    <div class="icon-badge mb-3"><i class="bi bi-people"></i></div>
+                    <h3 class="h5 fw-bold text-morgan-primary">Dedicated Advisors</h3>
+                    <p class="text-muted small mb-0">
+                        Every property connects visitors with knowledgeable agents ready to arrange viewings and answer questions.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card p-4 h-100">
+                    <div class="icon-badge mb-3"><i class="bi bi-speedometer2"></i></div>
+                    <h3 class="h5 fw-bold text-morgan-primary">Streamlined Requests</h3>
+                    <p class="text-muted small mb-0">
+                        Enquiries, viewing requests, and seller listing submissions are all organized in one place.
+                    </p>
                 </div>
             </div>
         </div>
