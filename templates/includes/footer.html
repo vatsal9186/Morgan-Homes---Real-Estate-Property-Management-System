@@ -6,33 +6,38 @@
                     <i class="bi bi-houses-fill text-morgan-accent"></i>
                     <span>Morgan Homes</span>
                 </h5>
-                <p class="text-white-50 small mb-0">
+                <p class="text-white-50 small mb-2">
                     Your trusted platform for buying, renting, selling, and managing residential
                     and commercial properties.
+                </p>
+                <p class="text-white-50 small mb-0">
+                    <i class="bi bi-geo-alt text-morgan-accent me-1"></i>245 Morgan Plaza, Downtown District<br>
+                    <i class="bi bi-telephone text-morgan-accent me-1"></i>+1 (555) 234-5678
                 </p>
             </div>
             <div class="col-6 col-md-2">
                 <h6 class="text-uppercase fw-semibold small text-morgan-accent mb-3">Explore</h6>
                 <ul class="list-unstyled small footer-links">
                     <li><a href="{% url 'properties:list' %}">All Properties</a></li>
-                    <li><a href="{% url 'properties:list' %}?purpose=buy">Buy a Home</a></li>
-                    <li><a href="{% url 'properties:list' %}?purpose=rent">Rent a Home</a></li>
+                    <li><a href="{% url 'properties:buy' %}">Buy a Home</a></li>
+                    <li><a href="{% url 'properties:rent' %}">Rent a Home</a></li>
                     <li><a href="{% url 'categories:list' %}">Categories</a></li>
                 </ul>
             </div>
             <div class="col-6 col-md-3">
                 <h6 class="text-uppercase fw-semibold small text-morgan-accent mb-3">Services</h6>
                 <ul class="list-unstyled small footer-links">
+                    <li><a href="{% url 'core:services' %}">Property Services</a></li>
                     <li><a href="{% url 'seller_requests:index' %}">List / Value Property</a></li>
                     <li><a href="{% url 'enquiries:index' %}">Property Enquiries</a></li>
                     <li><a href="{% url 'appointments:index' %}">Book a Viewing</a></li>
-                    <li><a href="{% url 'agents:list' %}">Our Agents</a></li>
                 </ul>
             </div>
             <div class="col-md-3">
                 <h6 class="text-uppercase fw-semibold small text-morgan-accent mb-3">Company</h6>
                 <ul class="list-unstyled small footer-links">
                     <li><a href="{% url 'core:about' %}">About Us</a></li>
+                    <li><a href="{% url 'agents:list' %}">Our Agents</a></li>
                     <li><a href="{% url 'core:contact' %}">Contact Support</a></li>
                     <li><a href="{% url 'accounts:register' %}">Create Account</a></li>
                 </ul>
